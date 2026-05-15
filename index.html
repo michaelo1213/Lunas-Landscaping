@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luna's Landscaping</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #166534;
+  --green2: #16a34a;
+  --green3: #22c55e;
+  --green-light: #86efac;
+  --green-pale: #f0fdf4;
+  --brown: #78350f;
+  --brown2: #92400e;
+  --cream: #fefce8;
+  --cream2: #fef9c3;
+  --dark: #14532d;
+  --white: #ffffff;
+  --offwhite: #f9fafb;
+  --muted: #4b5563;
+  --border: rgba(22,101,52,0.15);
+  --border2: rgba(255,255,255,0.1);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--offwhite);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 0 3rem; height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(20,83,45,0.97);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border2);
+}
+.nav-logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem; font-weight: 900;
+  color: var(--white); letter-spacing: -0.01em;
+  display: flex; align-items: center; gap: 10px;
+  font-style: italic;
+}
+.nav-logo-leaf { font-size: 1.4rem; font-style: normal; }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+.nav-links a {
+  text-decoration: none; color: rgba(255,255,255,0.55);
+  font-size: 0.875rem; font-weight: 400; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--green-light); }
+.nav-cta {
+  background: var(--green3) !important; color: var(--dark) !important;
+  padding: 9px 22px !important; border-radius: 6px !important;
+  font-weight: 600 !important; color: white !important;
+}
+.nav-cta:hover { background: var(--green2) !important; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background: var(--dark);
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 80px 3rem 4rem;
+}
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 70% 30%, rgba(34,197,94,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 80%, rgba(22,163,74,0.08) 0%, transparent 45%);
+}
+/* Organic dots pattern */
+.hero-dots {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(134,239,172,0.06) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+.hero-content {
+  max-width: 1100px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1.1fr 1fr;
+  gap: 4rem; align-items: center; position: relative; z-index: 1;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--green-light); margin-bottom: 1.5rem;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-eyebrow::before { content: '🌿'; font-size: 1rem; }
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  font-weight: 900; line-height: 1.0;
+  letter-spacing: -0.02em; color: var(--white);
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero h1 em { font-style: italic; color: var(--green3); }
+.hero-sub {
+  font-size: 1.05rem; color: rgba(255,255,255,0.5);
+  font-weight: 300; line-height: 1.85;
+  margin-bottom: 2.5rem; max-width: 440px;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.hero-btns {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+.btn-green {
+  background: var(--green2); color: white;
+  padding: 14px 32px; border-radius: 8px;
+  text-decoration: none; font-weight: 600;
+  font-size: 0.9rem; transition: all 0.2s;
+  display: inline-block;
+}
+.btn-green:hover { background: var(--green3); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(22,163,74,0.35); }
+.btn-ghost {
+  border: 1px solid rgba(255,255,255,0.15); color: white;
+  padding: 14px 32px; border-radius: 8px;
+  text-decoration: none; font-weight: 400; font-size: 0.9rem;
+  transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-ghost:hover { border-color: var(--green3); color: var(--green-light); }
+.hero-stats {
+  display: flex; gap: 2.5rem; margin-top: 3rem;
+  padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.08);
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+.stat-n {
+  font-family: 'Fraunces', serif;
+  font-size: 2.2rem; font-weight: 900; color: var(--green3); line-height: 1;
+}
+.stat-l { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin-top: 6px; }
+
+/* Hero Card */
+.hero-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(34,197,94,0.2);
+  border-radius: 16px; padding: 2.5rem;
+  position: relative; overflow: hidden;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.hero-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--green2), var(--green3));
+}
+.open-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25);
+  padding: 5px 12px; border-radius: 20px;
+  font-size: 0.7rem; font-weight: 600;
+  color: var(--green-light); letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 1.5rem;
+}
+.open-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green3); animation: blink 2s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem; font-weight: 700; color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.hero-card > p { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-bottom: 1.75rem; font-weight: 300; }
+.card-phone {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem; font-weight: 900; color: var(--green3);
+  display: block; text-decoration: none; margin-bottom: 2rem;
+  transition: color 0.2s;
+}
+.card-phone:hover { color: var(--green-light); }
+.card-owner {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px; padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.owner-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 4px;
+}
+.owner-title { font-size: 0.78rem; color: rgba(255,255,255,0.4); font-weight: 300; }
+.card-features { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.card-feature {
+  font-size: 0.78rem; color: rgba(255,255,255,0.5);
+  display: flex; align-items: center; gap: 6px; font-weight: 300;
+}
+.card-feature::before { content: '✓'; color: var(--green3); font-weight: 700; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* SECTIONS */
+section { padding: 6rem 3rem; }
+.container { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--green2);
+  display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;
+}
+.section-label::before { content: '🌱'; font-size: 0.9rem; }
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900; letter-spacing: -0.02em;
+  line-height: 1.1; color: var(--dark); margin-bottom: 1rem;
+}
+.section-sub { color: var(--muted); font-size: 1rem; max-width: 500px; line-height: 1.85; font-weight: 300; }
+
+/* SERVICES */
+#services { background: var(--white); }
+.services-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; gap: 2rem; flex-wrap: wrap; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.service-card {
+  background: var(--green-pale); border: 1px solid rgba(22,101,52,0.1);
+  border-radius: 12px; padding: 2rem; transition: all 0.3s;
+}
+.service-card:hover {
+  border-color: rgba(22,163,74,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(22,101,52,0.1);
+}
+.svc-icon { font-size: 2.2rem; margin-bottom: 1.25rem; display: block; }
+.service-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--dark); margin-bottom: 0.75rem;
+}
+.service-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.75; font-weight: 300; }
+
+/* WHY */
+#why {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--green) 100%);
+  position: relative; overflow: hidden;
+}
+#why::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(134,239,172,0.04) 1px, transparent 1px);
+  background-size: 25px 25px; pointer-events: none;
+}
+#why .section-title { color: var(--white); }
+#why .section-sub { color: rgba(255,255,255,0.45); }
+.why-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px; overflow: hidden; margin-top: 3rem;
+}
+.why-card { background: rgba(255,255,255,0.04); padding: 2.5rem 2rem; transition: background 0.3s; }
+.why-card:hover { background: rgba(34,197,94,0.1); }
+.why-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+.why-num {
+  font-family: 'Fraunces', serif;
+  font-size: 2.5rem; font-weight: 900;
+  color: var(--green3); line-height: 1; margin-bottom: 0.5rem;
+}
+.why-card h3 { font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+.why-card p { font-size: 0.8rem; color: rgba(255,255,255,0.4); line-height: 1.7; font-weight: 300; }
+
+/* REVIEWS */
+#reviews { background: var(--cream); }
+#reviews .section-title { color: var(--dark); }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.review-card {
+  background: var(--white); border: 1px solid rgba(22,101,52,0.1);
+  border-radius: 12px; padding: 2rem; transition: all 0.3s;
+}
+.review-card:hover { box-shadow: 0 8px 32px rgba(22,101,52,0.08); transform: translateY(-2px); }
+.review-stars { color: #f59e0b; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 1rem; }
+.review-text { font-size: 0.875rem; color: var(--muted); line-height: 1.8; font-weight: 300; margin-bottom: 1.5rem; font-style: italic; }
+.review-author { display: flex; align-items: center; gap: 10px; }
+.review-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green2), var(--green));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700; color: white; flex-shrink: 0;
+}
+.review-name-text { font-size: 0.85rem; font-weight: 600; color: var(--dark); }
+.review-date { font-size: 0.75rem; color: var(--muted); }
+
+/* CONTACT */
+#contact { background: var(--white); }
+.contact-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: start; }
+.contact-left p { color: var(--muted); font-weight: 300; line-height: 1.85; margin-bottom: 2.5rem; }
+.contact-item { display: flex; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--green-pale); }
+.contact-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: var(--green-pale); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
+}
+.contact-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+.contact-val { font-size: 0.95rem; color: var(--dark); font-weight: 600; }
+.contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
+.form-group input, .form-group textarea, .form-group select {
+  background: var(--green-pale); border: 1px solid rgba(22,101,52,0.12);
+  border-radius: 8px; padding: 12px 14px; color: var(--dark);
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+  font-weight: 300; transition: border-color 0.2s; outline: none;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--green2); background: var(--white); }
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-submit {
+  background: var(--green2); color: white; border: none;
+  padding: 14px 28px; border-radius: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+  font-weight: 600; cursor: pointer; transition: all 0.2s;
+  align-self: flex-start;
+}
+.form-submit:hover { background: var(--green3); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(22,163,74,0.3); }
+.form-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* FOOTER */
+footer {
+  background: var(--dark); padding: 2.5rem 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem; font-weight: 900; color: var(--white);
+  font-style: italic; display: flex; align-items: center; gap: 8px;
+}
+footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .contact-wrap { grid-template-columns: 1fr; gap: 3rem; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 4rem 1.5rem; }
+  .hero { padding: 80px 1.5rem 3rem; }
+  .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+  .why-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-leaf">🌿</span>
+    Luna's Landscaping
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Free Quote</a></li>
+  </ul>
+</nav>
+
+<section style="padding:0;">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-dots"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-eyebrow">Inglewood's 5-Star Landscaping Service</div>
+        <h1>Beautiful Yards, <em>Exceptional</em> Results</h1>
+        <p class="hero-sub">Luna's Landscaping delivers professional, family-owned landscaping services for homeowners across Inglewood and surrounding communities. Quality work at fair and reasonable prices — every time.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-green">Get a Free Quote</a>
+          <a href="tel:3105074933" class="btn-ghost">📞 (310) 507-4933</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-n">5.0★</div>
+            <div class="stat-l">Google Rating</div>
+          </div>
+          <div>
+            <div class="stat-n">12+</div>
+            <div class="stat-l">5-Star Reviews</div>
+          </div>
+          <div>
+            <div class="stat-n">24/7</div>
+            <div class="stat-l">Available</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="open-badge"><div class="open-dot"></div> Open 24 Hours</div>
+          <h3>Ready to Transform Your Yard</h3>
+          <p>Call Emmanuel directly for fast scheduling and same-week service availability.</p>
+          <a href="tel:3105074933" class="card-phone">(310) 507-4933</a>
+          <div class="card-owner">
+            <div class="owner-name">Emmanuel Luna</div>
+            <div class="owner-title">Owner & Lead Landscaper · Family Operated</div>
+          </div>
+          <div class="card-features">
+            <div class="card-feature">Lawn Care</div>
+            <div class="card-feature">Drip Irrigation</div>
+            <div class="card-feature">Artificial Turf</div>
+            <div class="card-feature">Lighting Repair</div>
+            <div class="card-feature">Yard Cleanup</div>
+            <div class="card-feature">Fair Pricing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="services-top">
+      <div>
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Complete Landscaping Services</h2>
+      </div>
+      <p class="section-sub">From irrigation installation to artificial turf — Emmanuel and his team handle every aspect of your outdoor space with meticulous care.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="svc-icon">🌿</span>
+        <h3>Lawn Care & Maintenance</h3>
+        <p>Regular lawn mowing, edging, trimming, and upkeep to keep your yard looking its absolute best throughout the year. Consistent, reliable service every visit.</p>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon">💧</span>
+        <h3>Drip Irrigation Installation</h3>
+        <p>Professional drip irrigation systems installed to keep your plants healthy and your water bill low. Emmanuel follows up multiple times to ensure everything works perfectly.</p>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon">🏡</span>
+        <h3>Artificial Turf Installation</h3>
+        <p>High quality artificial turf installed meticulously for a beautiful, low-maintenance yard your whole neighborhood will admire. Perfect results every time.</p>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon">💡</span>
+        <h3>Landscape Lighting</h3>
+        <p>Low voltage landscape lighting installation and repair to enhance your yard's beauty and security at night. Professional results that transform your outdoor space.</p>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon">🧹</span>
+        <h3>Yard Cleanup & Hauling</h3>
+        <p>Complete yard cleanups including debris removal, leaf blowing, and hauling. We leave your property spotless and ready to enjoy — fast, clean, and thorough.</p>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon">🌳</span>
+        <h3>Planting & Landscaping Design</h3>
+        <p>Plant installation, garden bed creation, and landscaping design to add beauty and value to your property. We turn outdoor spaces into something special.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">The Luna's Landscaping Difference</h2>
+    <p class="section-sub">Family owned and operated with a commitment to honest work, fair prices, and results that exceed your expectations.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-icon">⭐</span>
+        <div class="why-num">5.0</div>
+        <h3>Perfect Rating</h3>
+        <p>12 five-star Google reviews from happy homeowners across Inglewood and surrounding areas.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">👨‍👩‍👧</span>
+        <div class="why-num">Family</div>
+        <h3>Family Owned</h3>
+        <p>Emmanuel personally oversees every job. You're not dealing with a big company — you're working with someone who cares.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">💰</span>
+        <div class="why-num">Fair</div>
+        <h3>Honest Pricing</h3>
+        <p>Competitive and reasonable prices with no hidden fees. Our customers consistently rave about our fair and transparent pricing.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">✅</span>
+        <div class="why-num">24/7</div>
+        <h3>Always Available</h3>
+        <p>Open 24 hours and ready to help whenever you need us. Emmanuel follows up to make sure every job is done right.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="container">
+    <div class="section-label">What Clients Say</div>
+    <h2 class="section-title">Loved by Inglewood Homeowners</h2>
+    <p class="section-sub">Real reviews from real customers who trust Luna's Landscaping with their yards.</p>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"We hired Emmanuel to install drip irrigation and repair some low voltage lighting fixtures. He was very thorough and came back multiple times to follow up and make sure everything was working. We highly recommend him as he does good work and is very nice to work with."</p>
+        <div class="review-author">
+          <div class="review-avatar">DS</div>
+          <div>
+            <div class="review-name-text">Dale Smith</div>
+            <div class="review-date">9 months ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Emmanuel and his team installed artificial turf in a big area of our yard. The work was meticulously done and the result was excellent. Everyone in our neighborhood really loves what Emmanuel and his team did for our yard."</p>
+        <div class="review-author">
+          <div class="review-avatar">PT</div>
+          <div>
+            <div class="review-name-text">PeggyPhuong T.</div>
+            <div class="review-date">1 year ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Emmanuel is really good and the best gardener. Fast work, nice and clean work. He is the best."</p>
+        <div class="review-author">
+          <div class="review-avatar">YC</div>
+          <div>
+            <div class="review-name-text">YH C.</div>
+            <div class="review-date">5 months ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="contact-left">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Request a Free Quote</h2>
+        <p>Fill out the form and Emmanuel will get back to you same day. For faster scheduling call or text directly — available 24 hours.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-val">(310) 507-4933</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-val">625 E 99th St, Inglewood, CA 90301</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Hours</div>
+            <div class="contact-val">Open 24 Hours — Always Available</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">👨‍👩‍👧</div>
+          <div>
+            <div class="contact-label">Owner</div>
+            <div class="contact-val">Emmanuel Luna — Family Owned & Operated</div>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" name="first_name" placeholder="John" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" name="last_name" placeholder="Smith" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="john@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" placeholder="(310) 555-0000" required>
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select name="service" required>
+            <option value="">Select a service</option>
+            <option>Lawn Care & Maintenance</option>
+            <option>Drip Irrigation Installation</option>
+            <option>Artificial Turf Installation</option>
+            <option>Landscape Lighting</option>
+            <option>Yard Cleanup & Hauling</option>
+            <option>Planting & Landscaping Design</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell Us About Your Yard</label>
+          <textarea name="message" placeholder="Describe your yard or what service you need..."></textarea>
+        </div>
+        <button type="submit" class="form-submit" id="submitBtn">Send Request →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">🌿 Luna's Landscaping</div>
+  <p>© 2026 Luna's Landscaping. All rights reserved.</p>
+  <p>Family Owned · Inglewood, CA · Open 24 Hours</p>
+</footer>
+
+<script>
+  emailjs.init('BSojhlplO2Moz9hiZ');
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    const templateParams = {
+      first_name: this.first_name.value,
+      last_name: this.last_name.value,
+      email: this.email.value,
+      phone: this.phone.value,
+      service: this.service.value,
+      message: this.message.value,
+      to_email: '{{to_email}}'
+    };
+    try {
+      await emailjs.send('service_9n8t0v7', 'template_pm1avp4', templateParams);
+      btn.textContent = 'Request Sent ✓';
+      btn.style.background = '#16a34a';
+      this.reset();
+      setTimeout(() => {
+        btn.textContent = 'Send Request →';
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 4000);
+    } catch (error) {
+      btn.textContent = 'Error — Try Again';
+      btn.style.background = '#dc2626';
+      btn.disabled = false;
+      setTimeout(() => {
+        btn.textContent = 'Send Request →';
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 3000);
+    }
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.style.opacity = '1';
+        el.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.service-card, .why-card, .review-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
